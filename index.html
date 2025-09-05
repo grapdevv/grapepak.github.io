@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Grapepak 🍇</title>
+  <!-- Inter font -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg1: #0f0f17;
+      --bg2: #1c1c29;
+      --accent: #8b5cf6;
+      --accent2: #a855f7;
+      --text: #f2f2f7;
+      --muted: #a0a0b5;
+    }
+    body {
+      margin: 0;
+      font-family: 'Inter', sans-serif;
+      background: linear-gradient(135deg, var(--bg1), var(--bg2));
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+    header {
+      padding: 3rem 1rem;
+      text-align: center;
+      animation: fadeIn 1s ease-out;
+    }
+    header h1 {
+      font-size: 3rem;
+      font-weight: 800;
+      background: linear-gradient(to right, var(--accent), var(--accent2));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin: 0;
+    }
+    header p {
+      color: var(--muted);
+      font-size: 1.2rem;
+    }
+    main {
+      max-width: 900px;
+      margin: auto;
+      padding: 2rem 1rem;
+    }
+    section {
+      margin: 3rem 0;
+      padding: 2rem;
+      background: rgba(255,255,255,0.05);
+      border-radius: 16px;
+      box-shadow: 0 0 20px rgba(0,0,0,0.2);
+      opacity: 0;
+      transform: translateY(30px);
+      transition: all 0.7s ease-out;
+    }
+    section.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    section h2 {
+      font-size: 2rem;
+      margin-top: 0;
+      color: var(--accent2);
+    }
+    code {
+      background: rgba(255,255,255,0.1);
+      padding: 0.2rem 0.5rem;
+      border-radius: 6px;
+      font-family: monospace;
+    }
+    footer {
+      text-align: center;
+      padding: 2rem;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(-20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>🍇 Grapepak</h1>
+    <p>The lightweight package manager for Linux.</p>
+  </header>
+
+  <main>
+    <section>
+      <h2>What is Grapepak?</h2>
+      <p>
+        Grapepak is a new way to package and distribute Linux applications. 
+        It focuses on simplicity and speed. Packages are delivered as 
+        <code>.gpk</code> archives and can be installed or updated in seconds. 
+        No heavy runtimes, no unnecessary complexity — just pure Linux packages.
+      </p>
+    </section>
+
+    <section>
+      <h2>Quick Install</h2>
+      <p>Install Grapepak with one command:</p>
+      <pre><code>curl -fsSL https://grappdevv.github.io/install.sh | bash</code></pre>
+      <p>Then verify the installation:</p>
+      <pre><code>grapepak version</code></pre>
+    </section>
+
+    <section>
+      <h2>Features</h2>
+      <ul>
+        <li>🚀 Ultra lightweight and fast</li>
+        <li>📦 Simple JSON-based package index</li>
+        <li>🌍 Works on any Linux distribution</li>
+        <li>🖥️ Easy desktop integration (icons & menu entries)</li>
+        <li>🔄 Install, run, update, and remove apps with ease</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Example Usage</h2>
+      <p>Install and run the demo app:</p>
+      <pre><code>grapepak install hello
+grapepak run hello</code></pre>
+      <p>Update all apps:</p>
+      <pre><code>grapepak update-all</code></pre>
+    </section>
+
+    <section>
+      <h2>Why Grapepak?</h2>
+      <p>
+        Flatpak and Snap are powerful but often heavy and slow. 
+        Grapepak was built to be the opposite: minimal, easy to host, 
+        and developer-friendly. You can serve packages even from 
+        GitHub Pages or any static web host.
+      </p>
+    </section>
+  </main>
+
+  <footer>
+    &copy; 2025 Grapepak Project — Built with ❤️ for Linux users.
+  </footer>
+
+  <script>
+    // Reveal sections on scroll
+    const sections = document.querySelectorAll("section");
+    const reveal = () => {
+      const trigger = window.innerHeight * 0.85;
+      sections.forEach(sec => {
+        const top = sec.getBoundingClientRect().top;
+        if (top < trigger) sec.classList.add("visible");
+      });
+    };
+    window.addEventListener("scroll", reveal);
+    window.addEventListener("load", reveal);
+  </script>
+</body>
+</html>
